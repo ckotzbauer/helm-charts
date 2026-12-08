@@ -1345,6 +1345,30 @@ entries:
     version: 1.6.3
   sbom-operator:
   - apiVersion: v2
+    appVersion: 0.51.1
+    created: "2026-12-08T20:06:22.362729429Z"
+    description: Catalogue all images of a Kubernetes cluster to multiple targets
+      with Syft
+    digest: f26b71714eaaa3128ada28ce3a38d2560291d5a717522c0e51e242d32eb59ab5
+    home: https://github.com/ckotzbauer/sbom-operator
+    keywords:
+    - kubernetes-operator
+    - operator
+    - sbom
+    - syft
+    - git
+    - supply-chain-security
+    maintainers:
+    - email: git@ckotzbauer.de
+      name: ckotzbauer
+    name: sbom-operator
+    sources:
+    - https://github.com/ckotzbauer/sbom-operator
+    - https://github.com/ckotzbauer/helm-charts
+    urls:
+    - https://github.com/ckotzbauer/helm-charts/releases/download/sbom-operator-0.52.1/sbom-operator-0.52.1.tgz
+    version: 0.52.1
+  - apiVersion: v2
     appVersion: 0.51.0
     created: "2026-12-02T05:28:27.788494191Z"
     description: Catalogue all images of a Kubernetes cluster to multiple targets
@@ -5372,4 +5396,4 @@ entries:
     urls:
     - https://github.com/ckotzbauer/helm-charts/releases/download/vulnerability-operator-0.1.0/vulnerability-operator-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-02T05:28:27.789348889Z"
+generated: "2026-12-08T20:06:22.363117411Z"
