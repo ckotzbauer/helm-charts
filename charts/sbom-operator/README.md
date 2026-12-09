@@ -47,8 +47,38 @@ The following table lists the configurable parameters of the sbom-operator chart
 | `serviceAccount.create` | Should we create a ServiceAccount        | `true`                             |
 | `serviceAccount.name`   | Name of the ServiceAccount to use        | null                               |
 | `jobImageMode`          | Whether or not a job-image is used.      | `false`                            |
+| `rbac.create`           | Create the RBAC resources                | `true`                             |
+| `rbac.scope`            | `cluster` or `namespaced` (see below)    | `cluster`                          |
+| `rbac.namespaces`       | Namespaces for `rbac.scope=namespaced`   | `[]`                               |
 | `extraVolumes`          | Extra volumes (needed for GithubApp PK). | `[]`                               |
 | `extraVolumeMounts`     | Extra volume mounts                      | `[]`                               |
+
+## Restricting permissions to specific namespaces
+
+By default a `ClusterRole` gives the operator access to pods and secrets in all namespaces. If you may only
+use certain namespaces, switch to `namespaced` scope (requires an sbom-operator version with the `--namespaces` option):
+
+```yaml
+args:
+  targets: dtrack
+rbac:
+  scope: namespaced
+  namespaces:
+    - team-a
+    - team-b
+```
+
+This renders a `Role` and `RoleBinding` in each listed namespace (pods `get/list/watch/update`, secrets `get`,
+replicasets `get`; plus `jobs`/`secrets` create/delete with `jobImageMode`) and passes `--namespaces=team-a,team-b`
+to the operator, which then watches only these namespaces (one informer per namespace). **No cluster-wide permission is
+needed**, the namespaces API is not called. Works in informer and cron mode.
+
+Requirements and limits:
+
+- `args.namespace-label-selector` can not be combined with `namespaced` (the chart fails the rendering).
+- The `configmap` target is not supported (it lists ConfigMaps cluster-wide).
+- Add the release namespace to `rbac.namespaces` if you use `fallback-pull-secret`.
+- Set `rbac.create=false` to manage Roles and Bindings yourself and set `args.namespaces` manually.
 
 Specify each parameter using the `--set key=value[,key=value]` argument to `helm install`. For example,
 
