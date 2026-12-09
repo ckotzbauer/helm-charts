@@ -1,7 +1,0 @@
-args:
-  targets: dtrack
-rbac:
-  scope: namespaced
-  namespaces:
-    - default
-    - kube-public

@@ -18,8 +18,8 @@ rbac:
   # Create the RBAC resources (set to false to manage them yourself).
   create: true
   # "cluster": ClusterRole + ClusterRoleBinding with access to all namespaces (default).
-  # "namespaced": Role + RoleBinding in each of `rbac.namespaces`; the only cluster-wide
-  #               permission is a small ClusterRole to read the namespace objects.
+  # "namespaced": Role + RoleBinding in each of `rbac.namespaces`; no cluster-wide permission.
+  #               Requires an sbom-operator version with the `--namespaces` option.
   scope: cluster
   # Namespaces the operator watches (only used with scope "namespaced").
   # Add the release namespace here if `fallback-pull-secret` is used.
