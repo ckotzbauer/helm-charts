@@ -14,6 +14,17 @@ envVars: []
 
 jobImageMode: false
 
+rbac:
+  # Create the RBAC resources (set to false to manage them yourself).
+  create: true
+  # "cluster": ClusterRole + ClusterRoleBinding with access to all namespaces (default).
+  # "namespaced": Role + RoleBinding in each of `rbac.namespaces`; the only cluster-wide
+  #               permission is a small ClusterRole to read the namespace objects.
+  scope: cluster
+  # Namespaces the operator watches (only used with scope "namespaced").
+  # Add the release namespace here if `fallback-pull-secret` is used.
+  namespaces: []
+
 podAnnotations: {}
 
 priorityClassName: ""
