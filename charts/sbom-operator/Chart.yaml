@@ -1,7 +1,7 @@
 apiVersion: v2
 description: Catalogue all images of a Kubernetes cluster to multiple targets with Syft
 name: sbom-operator
-version: 0.52.1
+version: 0.53.0
 appVersion: 0.51.1
 home: https://github.com/ckotzbauer/sbom-operator
 sources:
