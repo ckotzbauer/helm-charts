@@ -33,6 +33,9 @@ spec:
             - --{{ $key }}
             {{- end }}
           {{- end }}
+          {{- if and (eq .Values.rbac.scope "namespaced") (not (hasKey .Values.args "namespaces")) }}
+            - --namespaces={{ include "app.namespacesArg" . }}
+          {{- end }}
           env:
           - name: POD_NAMESPACE
             valueFrom:

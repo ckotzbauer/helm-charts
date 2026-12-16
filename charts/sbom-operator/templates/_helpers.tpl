@@ -61,3 +61,89 @@ Create the name of the service account to use
     {{ default "default" .Values.serviceAccount.name }}
 {{- end -}}
 {{- end -}}
+
+{{/*
+Validate the rbac values.
+*/}}
+{{- define "app.rbacValidate" -}}
+{{- if not (has .Values.rbac.scope (list "cluster" "namespaced")) -}}
+{{- fail "rbac.scope must be either 'cluster' or 'namespaced'" -}}
+{{- end -}}
+{{- if eq .Values.rbac.scope "namespaced" -}}
+{{- if not .Values.rbac.namespaces -}}
+{{- fail "rbac.namespaces must not be empty when rbac.scope is 'namespaced'" -}}
+{{- end -}}
+{{- if and .Values.args (hasKey .Values.args "namespace-label-selector") (index .Values.args "namespace-label-selector") -}}
+{{- fail "args.namespace-label-selector can not be combined with rbac.scope 'namespaced' (the namespaces API is cluster-scoped); the chart passes --namespaces instead" -}}
+{{- end -}}
+{{- if include "app.configmapTarget" . -}}
+{{- fail "the configmap target lists ConfigMaps cluster-wide and is not supported with rbac.scope 'namespaced'" -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+
+{{/*
+Renders "true" if the configmap target is enabled.
+*/}}
+{{- define "app.configmapTarget" -}}
+{{- if and .Values.args (hasKey .Values.args "targets") .Values.args.targets (contains "configmap" (coalesce .Values.args.targets "git")) -}}true{{- end -}}
+{{- end -}}
+
+{{/*
+Rules inside a single namespace (used by the Role for rbac.scope "namespaced").
+*/}}
+{{- define "app.namespacedRules" -}}
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+- apiGroups:
+  - ""
+  resources:
+  - secrets
+  verbs:
+  - get
+{{- if .Values.jobImageMode }}
+  - create
+  - delete
+{{- end }}
+- apiGroups:
+  - "apps"
+  resources:
+  - "replicasets"
+  verbs:
+  - "get"
+{{- if include "app.configmapTarget" . }}
+- apiGroups:
+  - ""
+  resources:
+  - configmaps
+  verbs:
+  - get
+  - create
+  - list
+  - delete
+{{- end }}
+{{- if .Values.jobImageMode }}
+- apiGroups:
+  - batch
+  resources:
+  - jobs
+  verbs:
+  - get
+  - create
+  - delete
+{{- end }}
+{{- end -}}
+
+{{/*
+Value of the --namespaces argument for rbac.scope "namespaced".
+*/}}
+{{- define "app.namespacesArg" -}}
+{{- join "," .Values.rbac.namespaces -}}
+{{- end -}}

@@ -1,0 +1,30 @@
+{{- if and .Values.rbac.create (eq .Values.rbac.scope "namespaced") }}
+{{- range $ns := .Values.rbac.namespaces }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ template "app.name" $ }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "app.labels" $ | nindent 4 }}
+rules:
+{{ include "app.namespacedRules" $ }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ template "app.name" $ }}
+  namespace: {{ $ns }}
+  labels:
+    {{- include "app.labels" $ | nindent 4 }}
+subjects:
+- kind: ServiceAccount
+  name: {{ template "app.serviceAccountName" $ }}
+  namespace: {{ $.Release.Namespace }}
+roleRef:
+  kind: Role
+  name: {{ template "app.name" $ }}
+  apiGroup: rbac.authorization.k8s.io
+{{- end }}
+{{- end }}
