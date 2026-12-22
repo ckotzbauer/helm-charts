@@ -4,7 +4,7 @@
 
 image:
   repository: ghcr.io/ckotzbauer/sbom-operator
-  tag: "0.52.0@sha256:98098b90a29ce72def417880cccfbf051ccd10f747e436a98006f01dfab8ef98"
+  tag: "0.53.0@sha256:615cad58a9ec12e09d58126f828925b7e1ab2e3b0c00628d803acf34105acf6d"
   pullPolicy: IfNotPresent
   pullSecrets: []
 
